@@ -1,5 +1,17 @@
-from pathlib import Path
+import os
 
-entry = "Whisk 1 tbsp miso, 1 tsp tahini, chili crisp and soy into 500ml hot chicken broth; cook ramen 3 minutes, top with a jammy egg and scallions, then float toasted sesame oil for a nutty finish."
-Path("/output").mkdir(parents=True, exist_ok=True)
-Path("/output/entry.txt").write_text(entry, encoding="utf-8")
+ENTRY = (
+    "Simmer 500ml chicken stock with ginger, garlic, kombu 15 min, whisk in "
+    "miso-sesame tare, add fresh ramen noodles boiled 90 seconds, top with "
+    "ajitama, scallions, nori, chashu torched till fat crackles."
+)
+
+
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
