@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 
 ENTRY = (
     "Simmer 500ml chicken stock with ginger, garlic, kombu 15 min, whisk in "
@@ -8,9 +8,10 @@ ENTRY = (
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    assert 1 <= len(ENTRY) <= 200 and "\n" not in ENTRY
+    output_dir = Path("/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
